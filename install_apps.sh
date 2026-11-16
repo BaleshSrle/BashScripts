@@ -5,7 +5,7 @@ draw_line() {
     cols=$(tput cols 2>/dev/null || echo 90)
     printf '%*s\n' "$cols" '' | tr ' ' '='
 }
-ARCH="$(dpkg --print-architecture)"
+ARCH=("$(dpkg --print-architecture)" "$(uname -s)" "$(uname -m)")
 EXT=("deb" "sh" "tar.gz")
 
 cd /tmp || exit
@@ -51,39 +51,42 @@ options=(
     "27. Simplenote"
     "28. WordPress Desktop App"
     "29. LibreOffice"
-    "30. WPS Office"
-    "31. LocalSend"
-    "32. ChatGPT Desktop App"
-    "33. Codex CLI"
-    "34. Claude Desktop"
-    "35. Claude CLI"
-    "36. GitHub Copilot App"
-    "37. GitHub Copilot CLI"
-    "38. OpenCode Desktop App"
-    "39. OpenCode CLI"
-    "40. Perplexity CLI"
-    "41. draw.io Desktop App"
-    "42. FileZilla"
-    "43. KDE Connect"
-    "44. OpenJDK 17 JRE"
-    "45. Python3 Selenium"
-    "46. Microsoft TrueType Font install"
-    "47. Whois"
-    "48. Enable NumLock"
-    "49. Netload plugin for Xfce4"
-    "50. WaveLAN plugin for Xfce4"
-    "51. Wireshark"
-    "52. OpenSC"
-    "53. Node.js"
-    "54. Node.js util module"
-    "55. Emote"
-    "56. Spotify"
-    "57. Balena Etcher"
-    "58. Steam"
-    "59 Check and update APT and Flatpak"
-    "60. Cleanup"
-    "61. Reboot"
-    "62. EXIT"
+    "30. ONLYOFFICE"
+    "31. WPS Office"
+    "32. LocalSend"
+    "33. ChatGPT Desktop App"
+    "34. Codex CLI"
+    "35. Claude Desktop"
+    "36. Claude CLI"
+    "37. GitHub Copilot App"
+    "38. GitHub Copilot CLI"
+    "39. Google Antigravity App"
+    "40. Google Antigravity CLI"
+    "41. OpenCode Desktop App"
+    "42. OpenCode CLI"
+    "43. Perplexity CLI"
+    "44. draw.io Desktop App"
+    "45. FileZilla"
+    "46. KDE Connect"
+    "47. OpenJDK 17 JRE"
+    "48. Python3 Selenium"
+    "49. Microsoft TrueType Font install"
+    "50. Whois"
+    "51. Enable NumLock"
+    "52. Netload plugin for Xfce4"
+    "53. WaveLAN plugin for Xfce4"
+    "54. Wireshark"
+    "55. OpenSC"
+    "56. Node.js"
+    "57. Node.js util module"
+    "58. Emote"
+    "59. Spotify"
+    "60. Balena Etcher"
+    "61. Steam"
+    "62. Check and update APT and Flatpak"
+    "63. Cleanup"
+    "64. Reboot"
+    "65. EXIT"
 )
 
 col_width=28
@@ -113,15 +116,15 @@ for ((i=0; i<rows; i++)); do
     done
 done
 draw_line
-read -rp "Enter your choice [1-62]: " choice
+read -rp "Enter your choice [1-65]: " choice
 case "$choice" in
     1)
-        URL="https://github.com/bitwarden/clients/releases/download/desktop-v2026.10.4/Bitwarden-2026.10.4-${ARCH}.deb"
-        FILENAME="Bitwarden-*-${ARCH}.deb"
+        URL="https://github.com/bitwarden/clients/releases/download/desktop-v2026.10.4/Bitwarden-2026.10.4-${ARCH[0]}.deb"
+        FILENAME="Bitwarden-*-${ARCH[0]}.deb"
         ;;
 
     2)
-        URL="https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.168/Discord.deb"
+        URL="https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.169/Discord.deb"
         FILENAME="Discord.deb"
         ;;
 
@@ -134,8 +137,8 @@ case "$choice" in
         ;;
 
     4)
-        URL="https://downloads.slack-edge.com/desktop-releases/linux/x64/4.53.276/slack-desktop-4.53.276-${ARCH}.deb"
-        FILENAME="slack-desktop-*-${ARCH}.deb"
+        URL="https://downloads.slack-edge.com/desktop-releases/linux/x64/4.53.287/slack-desktop-4.53.287-${ARCH[0]}.deb"
+        FILENAME="slack-desktop-*-${ARCH[0]}.deb"
         ;;
 
     5)
@@ -143,7 +146,7 @@ case "$choice" in
         ;;
 
     6)
-        URL="https://download.cdn.viber.com/cdn/desktop/Linux/viber.deb"
+        URL="https://download.cdn.viber.com/cdn/desktop/${ARCH[0]}/viber.deb"
         FILENAME="viber.deb"
         ;;
 
@@ -153,46 +156,48 @@ case "$choice" in
         ;;
 
     8)
-        URL="https://cdn.zoom.us/prod/7.2.5.6661/zoom_${ARCH}.deb"
-        FILENAME="zoom_${ARCH}.deb"
+        URL="https://cdn.zoom.us/prod/7.2.5.6661/zoom_${ARCH[0]}.deb"
+        FILENAME="zoom_${ARCH[0]}.deb"
         ;;
 
     9)
-        URL="https://dl.google.com/linux/direct/google-chrome-stable_current_${ARCH}.deb"
-        FILENAME="google-chrome-stable_current_${ARCH}.deb"
+        URL="https://dl.google.com/linux/direct/google-chrome-stable_current_${ARCH[0]}.deb"
+        FILENAME="google-chrome-stable_current_${ARCH[0]}.deb"
         ;;
 
     10)
-        URL="https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_157.0.4341.46-1_${ARCH}.deb"
-        FILENAME="microsoft-edge-stable_*-1_${ARCH}.deb"
+        URL="https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_157.0.4341.60-1_${ARCH[0]}.deb"
+        FILENAME="microsoft-edge-stable_*-1_${ARCH[0]}.deb"
         ;;
 
     11)
-        URL="https://get.opera.com/ftp/pub/opera/desktop/140.0.6074.17/linux/opera-stable_140.0.6074.17_${ARCH}.deb"
-        FILENAME="opera-stable_*_${ARCH}.deb"
+        URL="https://get.opera.com/ftp/pub/opera/desktop/140.0.6074.18/linux/opera-stable_140.0.6074.18_${ARCH[0]}.deb"
+        FILENAME="opera-stable_*_${ARCH[0]}.deb"
         ;;
 
     12)
-        URL="https://downloads.vivaldi.com/stable/vivaldi-stable_8.3.4191.35-1_${ARCH}.deb"
-        FILENAME="vivaldi-stable_*-1_${ARCH}.deb"
+        URL="https://downloads.vivaldi.com/stable/vivaldi-stable_8.3.4191.44-1_${ARCH[0]}.deb"
+        FILENAME="vivaldi-stable_*-1_${ARCH[0]}.deb"
         ;;
 
     13)
-        URL="https://vscode.download.prss.microsoft.com/dbazure/download/stable/dcd3ad6e368fbe19d03f37054a40dbaf40d676f4/code_1.145.3-1794015171_${ARCH}.deb"
-        FILENAME="code_*-*_${ARCH}.deb"
+        URL="https://vscode.download.prss.microsoft.com/dbazure/download/stable/69047191fc427f2f92828279aae1d90d8eeda7ab/code_1.146.0-1794340865_${ARCH[0]}.deb"
+        FILENAME="code_*-*_${ARCH[0]}.deb"
         ;;
 
     14)
-        URL="https://github.com/HeidiSQL/HeidiSQL/releases/latest/download/heidisql_12.22_${ARCH}.deb"
-        FILENAME="heidisql_*_${ARCH}.deb"
+        URL="https://github.com/HeidiSQL/HeidiSQL/releases/latest/download/heidisql_12.22_${ARCH[0]}.deb"
+        FILENAME="heidisql_*_${ARCH[0]}.deb"
         ;;
 
     15)
-        wget ./ --https-only -4 --no-cache --no-cookies "https://dl.eviware.com/soapuios/5.10.0/SoapUI-x64-5.10.0.sh" ; chmod +x ./SoapUI-x64-*.sh ; sh ./SoapUI-x64-*.sh 
+        wget -P ./ --https-only -4 --no-cache --no-cookies "https://dl.eviware.com/soapuios/5.10.0/SoapUI-x64-5.10.0.sh" ; chmod +x ./SoapUI-x64-*.sh ; sh ./SoapUI-x64-*.sh 
         ;;
 
     16)
-        wget -P ./ --https-only -4 --no-cache --no-cookies "https://github.com/katalon-studio/katalon-studio/releases/download/free-v9.7.6/Katalon_Studio_Free_Linux_64-9.7.6.tar.gz" ; tar -xf Katalon_Studio_Free_Linux_64-*.tar.gz -C ~/ ; sudo mv ~/Katalon_Studio_Free_Linux_64-9.7.6 ~/KatalonStudio
+        katalon_archive="Katalon_Studio_Free_${ARCH[1]}_64-9.7.6.tar.gz"
+        katalon_dir="Katalon_Studio_Free_${ARCH[1]}_64-9.7.6"
+        wget -P ./ --https-only -4 --no-cache --no-cookies "https://github.com/katalon-studio/katalon-studio/releases/download/free-v9.7.6/$katalon_archive" ; tar -xzf "$katalon_archive" -C "$HOME" ; mv "$HOME/$katalon_dir" "$HOME/KatalonStudio"
         ;;
 
     17)
@@ -210,8 +215,8 @@ case "$choice" in
         ;;
 
     20)
-        URL="https://api.gitkraken.dev/releases/production/linux/x64/active/gitkraken-${ARCH}.deb"
-        FILENAME="gitkraken-${ARCH}.deb"
+        URL="https://api.gitkraken.dev/releases/production/linux/x64/active/gitkraken-${ARCH[0]}.deb"
+        FILENAME="gitkraken-${ARCH[0]}.deb"
         ;;
 
     21)
@@ -219,18 +224,18 @@ case "$choice" in
         ;;
 
     22)
-        URL="https://download.teamviewer.com/download/linux/teamviewer_${ARCH}.deb"
-        FILENAME="teamviewer_${ARCH}.deb"
+        URL="https://download.teamviewer.com/download/linux/teamviewer_${ARCH[0]}.deb"
+        FILENAME="teamviewer_${ARCH[0]}.deb"
         ;;
 
     23)
-        URL="https://mega.nz/linux/repo/xUbuntu_24.04/${ARCH}/megasync-xUbuntu_24.04_${ARCH}.deb"
-        FILENAME="megasync-xUbuntu_*_${ARCH}.deb"
+        URL="https://mega.nz/linux/repo/xUbuntu_24.04/${ARCH[0]}/megasync-xUbuntu_24.04_${ARCH[0]}.deb"
+        FILENAME="megasync-xUbuntu_*_${ARCH[0]}.deb"
         ;;
 
     24)
-        URL="https://mega.nz/linux/repo/xUbuntu_24.04/${ARCH}/thunar-megasync-xUbuntu_24.04_${ARCH}.deb"
-        FILENAME="thunar-megasync-xUbuntu_*_${ARCH}.deb"
+        URL="https://mega.nz/linux/repo/xUbuntu_24.04/${ARCH[0]}/thunar-megasync-xUbuntu_24.04_${ARCH[0]}.deb"
+        FILENAME="thunar-megasync-xUbuntu_*_${ARCH[0]}.deb"
         ;;
 
     25)
@@ -242,158 +247,198 @@ case "$choice" in
         ;;
 
     27)
-        URL="https://github.com/Automattic/simplenote-electron/releases/latest/download/Simplenote-linux-2.27.1-${ARCH}.deb"
-        FILENAME="Simplenote-linux-*-${ARCH}.deb"
+        URL="https://github.com/Automattic/simplenote-electron/releases/latest/download/Simplenote-linux-2.27.1-${ARCH[0]}.deb"
+        FILENAME="Simplenote-linux-*-${ARCH[0]}.deb"
         ;;
 
     28)
         URL="https://github.com/Automattic/wp-desktop/releases/latest/download/wordpress.com-linux-deb-8.2.4.deb"
         FILENAME="wordpress.com-linux-deb-*.deb"
         ;;
+
     29)
-        wget -P ./ --https-only -4 --no-cache --no-cookies "https://download.documentfoundation.org/libreoffice/stable/26.8.2/deb/x86_64/LibreOffice_26.8.2_Linux_x86-64_deb.tar.gz" ; wget -P ./ --https-only -4 --no-cache --no-cookies "https://download.documentfoundation.org/libreoffice/stable/26.8.2/deb/x86_64/LibreOffice_26.8.2_Linux_x86-64_deb_langpack_sr.tar.gz" ; tar zxvf ./LibreOffice_*_Linux_x86-64_deb.tar.gz ; tar zxvf ./LibreOffice_*_Linux_x86-64_deb_langpack_*.tar.gz ; mv LibreOffice_*_Linux_x86-64_deb_langpack_*/DEBS/*deb LibreOffice_*_Linux_x86-64_deb/DEBS/ ; sudo dpkg -i ./LibreOffice_*_Linux_x86-64_deb/DEBS/*.deb ; rm -r ./LibreOffice_*_Linux_x86-64_deb_langpack_* ; rm -r ./LibreOffice_*_Linux_x86-64_deb
+        lo_url="https://download.documentfoundation.org/libreoffice/stable/26.8.3/deb/${ARCH[2]}"       
+        lo_main_archive="LibreOffice_26.8.3_${ARCH[1]}_x86-64_deb.tar.gz"       
+        lo_main_dir="LibreOffice_26.8.3.1_${ARCH[1]}_x86-64_deb"       
+        lo_lang_archive="LibreOffice_26.8.3_${ARCH[1]}_x86-64_deb_langpack_sr.tar.gz"
+        lo_lang_dir="${lo_main_dir}_langpack_sr"
+        wget -P ./ --https-only -4 --no-cache --no-cookies "$lo_url/$lo_main_archive" ; wget -P ./ --https-only -4 --no-cache --no-cookies "$lo_url/$lo_lang_archive" ; tar zxvf "$lo_main_archive" ; tar zxvf "$lo_lang_archive"
+
+        shopt -s nullglob
+        lang_debs=( "$lo_lang_dir"/DEBS/* )
+        all_debs=( "$lo_main_dir"/DEBS/*.deb )
+        shopt -u nullglob
+
+        if (( ${#lang_debs[@]} == 0 )); then
+            echo "No LibreOffice language-pack files found." >&2
+            exit 1
+        fi
+
+        if (( ${#all_debs[@]} == 0 )); then
+            echo "No LibreOffice Debian packages found." >&2
+            exit 1
+        fi
+        
+        mv -- "${lang_debs[@]}" "$lo_main_dir/DEBS"
+        
+        sudo dpkg -i "${all_debs[@]}"
+        
+        rm -rf -- "$lo_lang_dir" "$lo_main_dir" "$lo_main_archive" "$lo_lang_archive"
         ;;
 
     30)
+        URL="https://github.com/ONLYOFFICE/DesktopEditors/releases/latest/download/onlyoffice-desktopeditors_${ARCH[0]}.deb"
+        FILENAME="onlyoffice-desktopeditors_${ARCH[0]}.deb"
+        ;;
+
+    31)
         URL="https://wdl1.pcfg.cache.wpscdn.com/wpsdl/wpsoffice/download/linux/wps-office.deb"
         FILENAME="wps-office.deb"
         ;;
 
-    31)
+    32)
         URL="https://github.com/localsend/localsend/releases/latest/download/LocalSend-1.18.2-linux-x86-64.deb"
         FILENAME="LocalSend-*-linux-x86-64.deb"
         ;;
 
-    32)
-        URL="https://persistent.oaistatic.com/codex-app-prod/linux/deb/latest/chatgpt_${ARCH}.deb"
-        FILENAME="chatgpt_${ARCH}.deb" ;;
-
     33)
+        URL="https://persistent.oaistatic.com/codex-app-prod/linux/deb/latest/chatgpt_${ARCH[0]}.deb"
+        FILENAME="chatgpt_${ARCH[0]}.deb" ;;
+
+    34)
         curl -fsSL https://chatgpt.com/codex/install.sh | sh
         ;;
 
-    34) 
-        curl -fLO "https://downloads.claude.ai/claude-desktop/apt/stable/$(curl -s "https://downloads.claude.ai/claude-desktop/apt/stable/dists/stable/main/binary-${ARCH}/Packages" | grep '^Filename: pool/main/c/claude-desktop/claude-desktop_' | sort -V | tail -n 1 | cut -d' ' -f2)" ; sudo apt install ./claude-desktop_*.deb
-        ;;
-
-    35)
-        curl -fsSL https://claude.ai/install.sh | bash
+    35) 
+        curl -fLO "https://downloads.claude.ai/claude-desktop/apt/stable/$(curl -s "https://downloads.claude.ai/claude-desktop/apt/stable/dists/stable/main/binary-${ARCH[0]}/Packages" | grep '^Filename: pool/main/c/claude-desktop/claude-desktop_' | sort -V | tail -n 1 | cut -d' ' -f2)" ; sudo apt install ./claude-desktop_*.deb
         ;;
 
     36)
+        curl -fsSL https://claude.ai/install.sh | bash
+        ;;
+
+    37)
         URL="https://github.com/github/app/releases/latest/download/GitHub-Copilot-linux-x64.deb"
         FILENAME="GitHub-Copilot-linux-x64.deb"
         ;;
 
-    37)
+    38)
         curl -fsSL https://gh.io/copilot-install | bash
         ;;
 
-    38)
-        URL="https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-linux-${ARCH}.deb"
-        FILENAME="opencode-desktop-linux-${ARCH}.deb"
-        ;;
-
     39)
-        curl -fsSL https://opencode.ai/v2/install | bash
+        wget -P ./ --https-only -4 --no-cache --no-cookies "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.32.1-6001966350991360/linux-x64/Antigravity.tar.gz" ; tar -xzf Antigravity.tar.gz -C ~/ ; sudo mv ~/Antigravity-x64 ~/Antigravity
         ;;
 
     40)
-        curl -fsSL https://github.com/perplexityai/perplexity-cli/releases/latest/download/install.sh | sh
+        curl -fsSL https://antigravity.google/cli/install.sh | bash
         ;;
 
     41)
-        URL="https://github.com/jgraph/drawio-desktop/releases/latest/download/drawio-${ARCH}-32.6.10.deb"
-        FILENAME="drawio-${ARCH}-*.deb"
+        URL="https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-linux-${ARCH[0]}.deb"
+        FILENAME="opencode-desktop-linux-${ARCH[0]}.deb"
         ;;
 
-	42)
-        PACKAGE="filezilla"
+    42)
+        curl -fsSL https://opencode.ai/v2/install | bash
         ;;
 
     43)
-        PACKAGE="kdeconnect"
+        curl -fsSL https://github.com/perplexityai/perplexity-cli/releases/latest/download/install.sh | sh
         ;;
 
     44)
-        PACKAGE="openjdk-17-jre"
+        URL="https://github.com/jgraph/drawio-desktop/releases/latest/download/drawio-${ARCH[0]}-32.6.10.deb"
+        FILENAME="drawio-${ARCH[0]}-*.deb"
         ;;
 
-    45)
-        PACKAGE="python3-selenium"
+	45)
+        PACKAGE="filezilla"
         ;;
 
     46)
-        PACKAGE="ttf-mscorefonts-installer"
+        PACKAGE="kdeconnect"
         ;;
 
     47)
-        PACKAGE="whois"
+        PACKAGE="openjdk-17-jre"
         ;;
 
     48)
-        PACKAGE="numlockx"
+        PACKAGE="python3-selenium"
         ;;
 
     49)
-        PACKAGE="xfce4-netload-plugin"
+        PACKAGE="ttf-mscorefonts-installer"
         ;;
 
     50)
-        PACKAGE="xfce4-wavelan-plugin"
+        PACKAGE="whois"
         ;;
 
     51)
+        PACKAGE="numlockx"
+        ;;
+
+    52)
+        PACKAGE="xfce4-netload-plugin"
+        ;;
+
+    53)
+        PACKAGE="xfce4-wavelan-plugin"
+        ;;
+
+    54)
         PPA="wireshark-dev/stable"
         PPA_PACKAGE="wireshark"
         ;;
 
-    52)
+    55)
         PACKAGE="opensc"
         ;;
 
-    53)
+    56)
         PACKAGE="nodejs"
         ;;
 
-    54)
+    57)
         PACKAGE="node-util"
         ;;
 
-    55)
+    58)
         FLATPAK_APP="com.tomjwatson.Emote"
         ;;
 
-    56)
+    59)
         curl -sS https://download.spotify.com/debian/pubkey_5384CE82BA52C83A.asc | sudo gpg --dearmor --yes -o /etc/apt/trusted.gpg.d/spotify.gpg ; echo "deb https://repository.spotify.com stable non-free" | sudo tee /etc/apt/sources.list.d/spotify.list ; sudo apt update && sudo apt install spotify-client
         ;;
 
-    57)
-        URL="https://github.com/balena-io/etcher/releases/latest/download/balena-etcher_${ARCH}_amd64.deb"
-        FILENAME="balena-etcher_*_${ARCH}.deb"
+    60)
+        URL="https://github.com/balena-io/etcher/releases/latest/download/balena-etcher_${ARCH[0]}_amd64.deb"
+        FILENAME="balena-etcher_*_${ARCH[0]}.deb"
         ;;
 
-    58)
+    61)
         URL="https://cdn.fastly.steamstatic.com/client/installer/steam.deb"
         FILENAME="steam.deb"
         ;;
 
-    59)
+    62)
         sudo apt update ; sudo apt upgrade ; flatpak update
         ;;
 
-    60)
+    63)
 		sudo apt autoclean ; sudo apt autopurge ; sudo apt autoremove
 		for ext in "${EXT[@]}"; do
 			rm -v "./"*."$ext" 2>/dev/null
 		done
 		;;
 
-    61)
+    64)
         sudo systemctl reboot
         ;;
 
-    62)
+    65)
         exit 0
         ;;
 

@@ -82,11 +82,12 @@ options=(
     "58. Emote"
     "59. Spotify"
     "60. Balena Etcher"
-    "61. Steam"
-    "62. Check and update APT and Flatpak"
-    "63. Cleanup"
-    "64. Reboot"
-    "65. EXIT"
+    "61. Ventoy"
+    "62. Steam"
+    "63. Check and update APT and Flatpak"
+    "64. Cleanup"
+    "65. Reboot"
+    "66. EXIT"
 )
 
 col_width=28
@@ -119,12 +120,14 @@ draw_line
 read -rp "Enter your choice [1-65]: " choice
 case "$choice" in
     1)
-        URL="https://github.com/bitwarden/clients/releases/download/desktop-v2026.10.4/Bitwarden-2026.10.4-${ARCH[0]}.deb"
-        FILENAME="Bitwarden-*-${ARCH[0]}.deb"
+        # URL="https://github.com/bitwarden/clients/releases/download/desktop-v2026.10.4/Bitwarden-2026.11.0-${ARCH[0]}.deb"
+        # FILENAME="Bitwarden-*-${ARCH[0]}.deb"
+        URL="https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.0/oss-Bitwarden-2026.11.0-${ARCH[0]}.deb"
+        FILENAME="oss-Bitwarden-*-${ARCH[0]}.deb"
         ;;
 
     2)
-        URL="https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.169/Discord.deb"
+        URL="https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.171/Discord.deb"
         FILENAME="Discord.deb"
         ;;
 
@@ -137,7 +140,7 @@ case "$choice" in
         ;;
 
     4)
-        URL="https://downloads.slack-edge.com/desktop-releases/linux/x64/4.53.287/slack-desktop-4.53.287-${ARCH[0]}.deb"
+        URL="https://downloads.slack-edge.com/desktop-releases/linux/x64/4.53.292/slack-desktop-4.53.292-${ARCH[0]}.deb"
         FILENAME="slack-desktop-*-${ARCH[0]}.deb"
         ;;
 
@@ -166,22 +169,22 @@ case "$choice" in
         ;;
 
     10)
-        URL="https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_157.0.4341.60-1_${ARCH[0]}.deb"
+        URL="https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_158.0.4370.45-1_${ARCH[0]}.deb"
         FILENAME="microsoft-edge-stable_*-1_${ARCH[0]}.deb"
         ;;
 
     11)
-        URL="https://get.opera.com/ftp/pub/opera/desktop/140.0.6074.18/linux/opera-stable_140.0.6074.18_${ARCH[0]}.deb"
+        URL="https://get.opera.com/ftp/pub/opera/desktop/141.0.6089.55/linux/opera-stable_141.0.6089.55_${ARCH[0]}.deb"
         FILENAME="opera-stable_*_${ARCH[0]}.deb"
         ;;
 
     12)
-        URL="https://downloads.vivaldi.com/stable/vivaldi-stable_8.3.4191.44-1_${ARCH[0]}.deb"
+        URL="https://downloads.vivaldi.com/stable/vivaldi-stable_8.3.4191.52-1_${ARCH[0]}.deb"
         FILENAME="vivaldi-stable_*-1_${ARCH[0]}.deb"
         ;;
 
     13)
-        URL="https://vscode.download.prss.microsoft.com/dbazure/download/stable/69047191fc427f2f92828279aae1d90d8eeda7ab/code_1.146.0-1794340865_${ARCH[0]}.deb"
+        URL="https://vscode.download.prss.microsoft.com/dbazure/download/stable/fd90a6deb021003d28f232fd2199a70348aa3d28/code_1.149.0-1796167719_${ARCH[0]}.deb"
         FILENAME="code_*-*_${ARCH[0]}.deb"
         ;;
 
@@ -191,17 +194,19 @@ case "$choice" in
         ;;
 
     15)
-        wget -P ./ --https-only -4 --no-cache --no-cookies "https://dl.eviware.com/soapuios/5.10.0/SoapUI-x64-5.10.0.sh" ; chmod +x ./SoapUI-x64-*.sh ; sh ./SoapUI-x64-*.sh 
+        wget -P ./ --https-only -4 --no-cache --no-cookies "https://dl.eviware.com/soapuios/5.10.1/SoapUI-x64-5.10.1.sh" ; chmod +x ./SoapUI-x64-*.sh ; sh ./SoapUI-x64-*.sh 
         ;;
 
     16)
         katalon_archive="Katalon_Studio_Free_${ARCH[1]}_64-9.7.6.tar.gz"
         katalon_dir="Katalon_Studio_Free_${ARCH[1]}_64-9.7.6"
-        wget -P ./ --https-only -4 --no-cache --no-cookies "https://github.com/katalon-studio/katalon-studio/releases/download/free-v9.7.6/$katalon_archive" ; tar -xzf "$katalon_archive" -C "$HOME" ; mv "$HOME/$katalon_dir" "$HOME/KatalonStudio"
+        wget -P ./ --https-only -4 --no-cache --no-cookies "https://github.com/katalon-studio/katalon-studio/releases/download/free-v9.7.6/$katalon_archive" ; tar -xzf "$katalon_archive" -C "$HOME" ; mv "$HOME/$katalon_dir" "$HOME/KatalonStudio" ; rm -v -- "$katalon_archive"
         ;;
 
     17)
-        wget -P ./ --https-only -4 --no-cache --no-cookies "https://dl.pstmn.io/download/latest/linux_64" -O postman.tar.gz ; tar zxf postman.tar.gz -C ~/
+        postman_archive="postman.tar.gz"
+        
+        wget -P ./ --https-only -4 --no-cache --no-cookies "https://dl.pstmn.io/download/latest/linux_64" -O "$postman_archive" ; tar zxf "$postman_archive" -C "$HOME" ; rm -v -- "$postman_archive"
         ;;
 
     18)
@@ -247,12 +252,12 @@ case "$choice" in
         ;;
 
     27)
-        URL="https://github.com/Automattic/simplenote-electron/releases/latest/download/Simplenote-linux-2.27.1-${ARCH[0]}.deb"
+        URL="https://github.com/Automattic/simplenote-electron/releases/latest/download/Simplenote-linux-2.27.2-${ARCH[0]}.deb"
         FILENAME="Simplenote-linux-*-${ARCH[0]}.deb"
         ;;
 
     28)
-        URL="https://github.com/Automattic/wp-desktop/releases/latest/download/wordpress.com-linux-deb-8.2.4.deb"
+        URL="https://github.com/Automattic/wp-desktop/releases/latest/download/wordpress.com-linux-deb-8.2.6.deb"
         FILENAME="wordpress.com-linux-deb-*.deb"
         ;;
 
@@ -297,7 +302,7 @@ case "$choice" in
         ;;
 
     32)
-        URL="https://github.com/localsend/localsend/releases/latest/download/LocalSend-1.18.2-linux-x86-64.deb"
+        URL="https://github.com/localsend/localsend/releases/latest/download/LocalSend-1.19.0-linux-x86-64.deb"
         FILENAME="LocalSend-*-linux-x86-64.deb"
         ;;
 
@@ -327,7 +332,10 @@ case "$choice" in
         ;;
 
     39)
-        wget -P ./ --https-only -4 --no-cache --no-cookies "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.32.1-6001966350991360/linux-x64/Antigravity.tar.gz" ; tar -xzf Antigravity.tar.gz -C ~/ ; sudo mv ~/Antigravity-x64 ~/Antigravity
+        antigravity_archive="Antigravity.tar.gz"
+        antigravity_dir="Antigravity-x64"
+
+        wget -P ./ --https-only -4 --no-cache --no-cookies "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.37.0-67129852683878400/linux-x64/$antigravity_archive" ; tar -xzf "$antigravity_archive" -C "$HOME" ; sudo mv "$HOME/$antigravity_dir" "$HOME/Antigravity" ; rm -v -- "$antigravity_archive"
         ;;
 
     40)
@@ -348,7 +356,7 @@ case "$choice" in
         ;;
 
     44)
-        URL="https://github.com/jgraph/drawio-desktop/releases/latest/download/drawio-${ARCH[0]}-32.6.10.deb"
+        URL="https://github.com/jgraph/drawio-desktop/releases/latest/download/drawio-${ARCH[0]}-32.7.4.deb"
         FILENAME="drawio-${ARCH[0]}-*.deb"
         ;;
 
@@ -413,32 +421,34 @@ case "$choice" in
         curl -sS https://download.spotify.com/debian/pubkey_5384CE82BA52C83A.asc | sudo gpg --dearmor --yes -o /etc/apt/trusted.gpg.d/spotify.gpg ; echo "deb https://repository.spotify.com stable non-free" | sudo tee /etc/apt/sources.list.d/spotify.list ; sudo apt update && sudo apt install spotify-client
         ;;
 
-    60)
-        URL="https://github.com/balena-io/etcher/releases/latest/download/balena-etcher_${ARCH[0]}_amd64.deb"
-        FILENAME="balena-etcher_*_${ARCH[0]}.deb"
+    61)
+        ventoy_archive="ventoy-1.1.18-linux.tar.gz"
+        ventoy_dir="ventoy-1.1.18"
+
+        wget -P ./ --https-only -4 --no-cache --no-cookies "https://github.com/ventoy/Ventoy/releases/latest/download/$ventoy_archive" ; tar -xzf "$ventoy_archive" -C "$HOME" ; mv "$HOME/$ventoy_dir" "$HOME/Ventoy" ; rm -v -- "$ventoy_archive"
         ;;
 
-    61)
+    62)
         URL="https://cdn.fastly.steamstatic.com/client/installer/steam.deb"
         FILENAME="steam.deb"
         ;;
 
-    62)
+    63)
         sudo apt update ; sudo apt upgrade ; flatpak update
         ;;
 
-    63)
+    64)
 		sudo apt autoclean ; sudo apt autopurge ; sudo apt autoremove
 		for ext in "${EXT[@]}"; do
 			rm -v "./"*."$ext" 2>/dev/null
 		done
 		;;
 
-    64)
+    65)
         sudo systemctl reboot
         ;;
 
-    65)
+    66)
         exit 0
         ;;
 
@@ -468,7 +478,13 @@ if [ -n "$URL" ]; then
         exit 1
     fi
 
-    sudo apt install "${files[0]}"
+    if sudo apt install "${files[0]}"; then
+        rm -v -- "${files[0]}"
+    else
+        echo "Instalation failed, keeping ${files[0]}" >&2
+        exit 1
+    fi
+
     # wget -P ./ --https-only -4 --no-cache --no-cookies "$URL" ; sudo apt install ./$FILENAME
 elif [ -n "$PACKAGE" ]; then
 	sudo apt install "$PACKAGE"
